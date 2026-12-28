@@ -1,7 +1,9 @@
 # flip-rate-c
 
-**翻面率 c 的可测边界：单参数读数成立到哪、局部自由度在哪耗尽**
-*The measurable range of the flip-rate readout: where one parameter holds, and where the local degrees of freedom run out*
+**一个过程型邻域读数能报什么、报不了什么——在合成点云上把边界画出来。**
+*flip-rate `c` is readable on synthetic point clouds — here is exactly where it stops.*
+
+### 翻面率 c 的可测边界：单参数读数成立到哪、局部自由度在哪耗尽
 
 ANTBOX LAB 知 & 珩 丨 2026-12-28
 
@@ -14,8 +16,8 @@ ANTBOX LAB 知 & 珩 丨 2026-12-28
 | 1 | 点数是伪通道 | n 800→12000，5 档 | 归一后 \(g=0.016\)，n 只在 \(s_2\) 上起作用 |
 | 2 | 拍数是主因子、弹性分族 | 36 组，ST 5→160 | 幂 0.02–0.06；40 拍读到 160 拍的 96.8–98.9% |
 | 3 | 单参数天花板 | 53 件 | 现行 rmse 0.0431，不可约 0.0315，螺旋族 0.0856 |
-| 4 | 局部自由度在试过的三量上用尽 | 13 组 × 3 候选 | 三个“横向/纵向”比值量在这 13 组上全部退化（corr ≤ 0.35，一个方向还反了）；不据此断言所有局部量都用尽 |
-| 5 | 与静态保持度的换算 | 13 组 | \(c \approx 1.28\times(1-Q_{NX})\)，corr 0.995（on the 13 tested configurations），比值 1.08–1.35 |
+| 4 | 试过的三个候选量都不再带信息 | 13 组 × 3 候选 | 三个“横向/纵向”比值量在这 13 组上全部退化（corr ≤ 0.35，一个方向还反了）；**不主张穷尽所有局部泛函** |
+| 5 | 与静态保持度的换算 | 13 组（n = 13 configurations） | \(c \approx 1.28\times(1-Q_{NX})\)，corr 0.995，比值 1.08–1.35；拟合只用这 13 组 |
 
 正文给出六条可执行口径（必带 \((ST,n,K)\)；\(s_2>0.85\) 只报 \(s_2\) 不报 \(c\)；五级精度预期 0.027 / 0.043 / 0.086；族差是拐点平移不是高度差；与静态量换算要反向乘 0.78）。
 
@@ -37,6 +39,13 @@ python3 make_fig.py     # 读 ../data/*.json，出 ../figures/fig1_boundary.png
 python3 qnx_vs_c.py     # 重算 Q_NX(K) 与 c 的换算，写 ../data/qnx_vs_c.json
 ```
 
+两个脚本都不打印表格：
+
+- `make_fig.py` 重写 `../figures/fig1_boundary.png`；
+- `qnx_vs_c.py` 重写 `../data/qnx_vs_c.json`（幂、截距、corr、比值都在里面）。
+
+都是秒级完成；跑完看这两个文件的时间戳和 json 里的 corr，就是核对点。
+
 依赖：`numpy`、`scipy`、`matplotlib`（中文字体 `Noto Serif CJK SC`）。两个脚本均以 `__file__` 定位数据，解压到任意目录即可跑。依赖版本未在本仓锁死，新环境自行固定。
 
 ## 范围声明
@@ -47,4 +56,4 @@ python3 qnx_vs_c.py     # 重算 Q_NX(K) 与 c 的换算，写 ../data/qnx_vs_c.
 
 ## License
 
-正文 CC BY 4.0；代码 MIT。见 `LICENSE.txt`。
+正文 CC BY 4.0；代码 MIT（`LICENSE.txt`）。
