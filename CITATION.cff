@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: "The measurable range of the flip-rate readout: where one parameter holds, and where the local degrees of freedom run out"
+message: "If you cite this, cite this version and its archived DOI once assigned."
+type: article
+authors:
+  - name: "ANTBOX LAB 知 & 珩"
+version: 0.1
+date-released: 2026-12-28
+license: CC-BY-4.0
+keywords:
+  - neighbourhood-preservation measure
+  - kNN
+  - point cloud geometry
+  - process-type readout
+  - measurable boundary
